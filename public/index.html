@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistema de Reportes - División Académica de Informática</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <div class="logo">
+                <h1>DAIS</h1>
+                <p>División Académica de Informática</p>
+            </div>
+        </header>
+
+        <main class="main-content">
+            <div class="hero-section">
+                <h2>Sistema de Reportes de Anomalías</h2>
+                <p>Gestión eficiente de reportes para equipos de cómputo e instalaciones</p>
+                
+                <div class="features">
+                    <div class="feature">
+                        <div class="feature-icon">🖥️</div>
+                        <h3>Equipos de Cómputo</h3>
+                        <p>Reporta fallas en computadoras y hardware</p>
+                    </div>
+                    <div class="feature">
+                        <div class="feature-icon">🌐</div>
+                        <h3>Conectividad</h3>
+                        <p>Problemas de internet y red</p>
+                    </div>
+                    <div class="feature">
+                        <div class="feature-icon">🏢</div>
+                        <h3>Infraestructura</h3>
+                        <p>Instalaciones físicas y mantenimiento</p>
+                    </div>
+                    <div class="feature">
+                        <div class="feature-icon">💡</div>
+                        <h3>Iluminación</h3>
+                        <p>Problemas eléctricos y de alumbrado</p>
+                    </div>
+                </div>
+
+                <div class="auth-buttons">
+                    <a href="/login" class="btn btn-primary">Iniciar Sesión</a>
+                    <a href="/registro" class="btn btn-secondary">Registrarse</a>
+                </div>
+            </div>
+        </main>
+
+        <footer class="footer">
+            <p>&copy; 2025 División Académica de Informática. Todos los derechos reservados.</p>
+        </footer>
+    </div>
+
+    <script>
+        // Verificar si el usuario ya está logueado
+        fetch('/api/usuario-actual')
+            .then(response => {
+                if (response.ok) {
+                    window.location.href = '/dashboard';
+                }
+            })
+            .catch(error => {
+                // Usuario no logueado, mostrar página de inicio
+            });
+    </script>
+</body>
+</html>

@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Recuperar Contraseña - DAIS</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <div class="auth-container">
+            <div class="auth-header">
+                <h1>DAIS</h1>
+                <h2>Recuperar Contraseña</h2>
+                <p>Ingresa tu correo electrónico para recibir instrucciones</p>
+            </div>
+            <form id="recuperarForm" class="auth-form">
+                <div class="form-group">
+                    <label for="email">Correo electrónico:</label>
+                    <input type="email" id="email" name="email" required>
+                </div>
+                <button type="submit" class="btn btn-primary btn-full">
+                    <span id="recuperarText">Enviar instrucciones</span>
+                    <span id="recuperarLoader" class="loader" style="display: none;"></span>
+                </button>
+                <div class="auth-links">
+                    <a href="/login">Volver al login</a>
+                </div>
+            </form>
+            <div class="message-container">
+                <div id="successMessage" class="message success" style="display: none;"></div>
+                <div id="errorMessage" class="message error" style="display: none;"></div>
+            </div>
+        </div>
+    </div>
+    <script>
+        document.getElementById('recuperarForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            const recuperarText = document.getElementById('recuperarText');
+            const recuperarLoader = document.getElementById('recuperarLoader');
+            const submitButton = e.target.querySelector('button[type="submit"]');
+            recuperarText.style.display = 'none';
+            recuperarLoader.style.display = 'inline-block';
+            submitButton.disabled = true;
+
+            const email = document.getElementById('email').value;
+            try {
+                const response = await fetch('/api/recuperar-contrasena', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ email })
+                });
+                const result = await response.json();
+                if (response.ok) {
+                    showMessage('Si el correo existe, se enviaron instrucciones para restablecer tu contraseña.', 'success');
+                } else {
+                    showMessage(result.error || 'No se pudo enviar el correo.', 'error');
+                }
+            } catch (error) {
+                showMessage('Error de conexión. Intenta nuevamente.', 'error');
+            } finally {
+                recuperarText.style.display = 'inline';
+                recuperarLoader.style.display = 'none';
+                submitButton.disabled = false;
+            }
+        });
+
+        function showMessage(message, type) {
+            const messageElement = document.getElementById(type + 'Message');
+            messageElement.textContent = message;
+            messageElement.style.display = 'block';
+            setTimeout(() => {
+                messageElement.style.display = 'none';
+            }, 6000);
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - DAIS</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="dashboard-container">
+        <!-- Navbar -->
+        <nav class="navbar">
+            <div class="navbar-brand">
+                <h1>DAIS</h1>
+                <span>Sistema de Reportes</span>
+            </div>
+            <div class="navbar-user">
+                <span id="userName">Cargando...</span>
+                <span id="userRole" class="user-role"></span>
+                <button id="logoutBtn" class="btn btn-outline">Cerrar Sesión</button>
+            </div>
+        </nav>
+
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <ul class="sidebar-menu">
+                <li><a href="#" class="menu-item active" data-section="dashboard">📊 Dashboard</a></li>
+                <li><a href="#" class="menu-item" data-section="reportes">📋 Mis Reportes</a></li>
+                <li><a href="#" class="menu-item" data-section="nuevoReporte">➕ Nuevo Reporte</a></li>
+                <li id="gestionMenu" style="display: none;"><a href="#" class="menu-item" data-section="gestion">⚙️ Gestión</a></li>
+                <li id="usuariosMenu" style="display: none;"><a href="#" class="menu-item" data-section="usuarios">👥 Usuarios</a></li>
+            </ul>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Dashboard Section -->
+            <section id="dashboardSection" class="content-section active">
+                <div class="section-header">
+                    <h2>Dashboard</h2>
+                    <p>Resumen general del sistema</p>
+                </div>
+
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon">📊</div>
+                        <div class="stat-info">
+                            <h3 id="totalReportes">0</h3>
+                            <p>Total Reportes</p>
+                        </div>
+                    </div>
+                    <div class="stat-card pending">
+                        <div class="stat-icon">⏳</div>
+                        <div class="stat-info">
+                            <h3 id="reportesPendientes">0</h3>
+                            <p>Pendientes</p>
+                        </div>
+                    </div>
+                    <div class="stat-card processing">
+                        <div class="stat-icon">🔄</div>
+                        <div class="stat-info">
+                            <h3 id="reportesProceso">0</h3>
+                            <p>En Proceso</p>
+                        </div>
+                    </div>
+                    <div class="stat-card resolved">
+                        <div class="stat-icon">✅</div>
+                        <div class="stat-info">
+                            <h3 id="reportesResueltos">0</h3>
+                            <p>Resueltos</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="charts-section">
+                    <div class="chart-container">
+                        <h3>Reportes por Tipo</h3>
+                        <div id="tipoChart" class="chart"></div>
+                    </div>
+                    <div class="chart-container">
+                        <h3>Reportes por Mes</h3>
+                        <div id="mesChart" class="chart"></div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Reportes Section -->
+            <section id="reportesSection" class="content-section">
+                <div class="section-header">
+                    <h2>Mis Reportes</h2>
+                    <div class="section-actions">
+                        <select id="filtroEstado">
+                            <option value="">Todos los estados</option>
+                            <option value="registrada">Registrada</option>
+                            <option value="en_proceso">En Proceso</option>
+                            <option value="resuelta">Resuelta</option>
+                        </select>
+                        <select id="filtroTipo">
+                            <option value="">Todos los tipos</option>
+                            <option value="equipo_computo">Equipo de Cómputo</option>
+                            <option value="internet">Internet</option>
+                            <option value="infraestructura">Infraestructura</option>
+                            <option value="iluminacion">Iluminación</option>
+                            <option value="otro">Otro</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="table-container">
+                    <table id="reportesTable" class="data-table">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Título</th>
+                                <th>Tipo</th>
+                                <th>Estado</th>
+                                <th>Ubicación</th>
+                                <th>Fecha</th>
+                                <th>Acciones</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <!-- Reportes se cargan dinámicamente -->
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Nuevo Reporte Section -->
+            <section id="nuevoReporteSection" class="content-section">
+                <div class="section-header">
+                    <h2>Crear Nuevo Reporte</h2>
+                    <p>Reporta una nueva anomalía</p>
+                </div>
+
+                <form id="nuevoReporteForm" class="report-form">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="titulo">Título del Reporte:</label>
+                            <input type="text" id="titulo" name="titulo" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="tipo_anomalia">Tipo de Anomalía:</label>
+                            <select id="tipo_anomalia" name="tipo_anomalia" required>
+                                <option value="">Seleccionar tipo</option>
+                                <option value="equipo_computo">Equipo de Cómputo</option>
+                                <option value="internet">Internet</option>
+                                <option value="infraestructura">Infraestructura</option>
+                                <option value="iluminacion">Iluminación</option>
+                                <option value="otro">Otro</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="ubicacion">Ubicación:</label>
+                            <input type="text" id="ubicacion" name="ubicacion" required placeholder="Ej: Laboratorio 1, Aula 205, etc.">
+                        </div>
+                        <div class="form-group">
+                            <label for="prioridad">Prioridad:</label>
+                            <select id="prioridad" name="prioridad">
+                                <option value="baja">Baja</option>
+                                <option value="media" selected>Media</option>
+                                <option value="alta">Alta</option>
+                                <option value="critica">Crítica</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="descripcion">Descripción Detallada:</label>
+                        <textarea id="descripcion" name="descripcion" rows="5" required placeholder="Describe detalladamente la anomalía..."></textarea>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary">
+                        <span id="reporteText">Crear Reporte</span>
+                        <span id="reporteLoader" class="loader" style="display: none;"></span>
+                    </button>
+                </form>
+            </section>
+
+            <!-- Gestión Section (Solo para coordinadores y administradores) -->
+            <section id="gestionSection" class="content-section">
+                <div class="section-header">
+                    <h2>Gestión de Reportes</h2>
+                    <div class="section-actions">
+                        <select id="gestionFiltroEstado">
+                            <option value="">Todos los estados</option>
+                            <option value="registrada">Registrada</option>
+                            <option value="en_proceso">En Proceso</option>
+                            <option value="resuelta">Resuelta</option>
+                        </select>
+                        <button id="generarPDFBtn" class="btn btn-secondary">📄 Generar PDF</button>
+                        <button id="generarExcelBtn" class="btn btn-secondary">📊 Generar Excel</button>
+                    </div>
+                </div>
+
+                <div class="table-container">
+                    <table id="gestionTable" class="data-table">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Título</th>
+                                <th>Reportado por</th>
+                                <th>Tipo</th>
+                                <th>Estado</th>
+                                <th>Coordinador</th>
+                                <th>Fecha</th>
+                                <th>Acciones</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <!-- Reportes se cargan dinámicamente -->
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Usuarios Section (Solo para administradores) -->
+            <section id="usuariosSection" class="content-section">
+                <div class="section-header">
+                    <h2>Gestión de Usuarios</h2>
+                    <p>Administrar usuarios del sistema</p>
+                </div>
+
+                <div class="table-container">
+                    <table id="usuariosTable" class="data-table">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Nombre</th>
+                                <th>Email</th>
+                                <th>Rol</th>
+                                <th>Estado</th>
+                                <th>Fecha Registro</th>
+                                <th>Acciones</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <!-- Usuarios se cargan dinámicamente -->
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Modal para ver/editar reporte -->
+    <div id="reporteModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="modalTitle">Detalle del Reporte</h3>
+                <span class="close">&times;</span>
+            </div>
+            <div class="modal-body">
+                <div id="reporteDetalle"></div>
+                <div id="reporteEdicion" style="display: none;"></div>
+                <div id="comentariosSection">
+                    <h4>Comentarios</h4>
+                    <div id="comentariosList"></div>
+                    <form id="nuevoComentarioForm">
+                        <textarea id="nuevoComentario" placeholder="Agregar comentario..." rows="3"></textarea>
+                        <button type="submit" class="btn btn-primary">Agregar Comentario</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal para generar PDF -->
+    <div id="pdfModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Generar Reporte PDF</h3>
+                <span class="close">&times;</span>
+            </div>
+            <div class="modal-body">
+                <form id="pdfForm">
+                    <div class="form-group">
+                        <label for="pdfMes">Mes:</label>
+                        <select id="pdfMes" required>
+                            <option value="">Seleccionar mes</option>
+                            <option value="1">Enero</option>
+                            <option value="2">Febrero</option>
+                            <option value="3">Marzo</option>
+                            <option value="4">Abril</option>
+                            <option value="5">Mayo</option>
+                            <option value="6">Junio</option>
+                            <option value="7">Julio</option>
+                            <option value="8">Agosto</option>
+                            <option value="9">Septiembre</option>
+                            <option value="10">Octubre</option>
+                            <option value="11">Noviembre</option>
+                            <option value="12">Diciembre</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="pdfAño">Año:</label>
+                        <select id="pdfAño" required></select>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Generar PDF</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal para generar Excel -->
+    <div id="excelModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Generar Reporte Excel</h3>
+                <span class="close">&times;</span>
+            </div>
+            <div class="modal-body">
+                <form id="excelForm">
+                    <div class="form-group">
+                        <label for="excelMes">Mes:</label>
+                        <select id="excelMes" required>
+                            <option value="">Seleccionar mes</option>
+                            <option value="1">Enero</option>
+                            <option value="2">Febrero</option>
+                            <option value="3">Marzo</option>
+                            <option value="4">Abril</option>
+                            <option value="5">Mayo</option>
+                            <option value="6">Junio</option>
+                            <option value="7">Julio</option>
+                            <option value="8">Agosto</option>
+                            <option value="9">Septiembre</option>
+                            <option value="10">Octubre</option>
+                            <option value="11">Noviembre</option>
+                            <option value="12">Diciembre</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="excelAño">Año:</label>
+                        <select id="excelAño" required></select>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Generar Excel</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <div class="message-container">
+        <div id="successMessage" class="message success" style="display: none;"></div>
+        <div id="errorMessage" class="message error" style="display: none;"></div>
+    </div>
+
+    <script src="dashboard.js"></script>
+</body>
+</html>
